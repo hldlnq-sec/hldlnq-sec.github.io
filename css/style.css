@@ -1522,3 +1522,284 @@ html { background: #080e14; }
   .story-choice, .story-detail-content, .project-card-enter, .topology-link-dash { animation: none !important; transition: none !important; }
   .project-card-enter { filter: none !important; }
 }
+
+
+/* ================================================================
+   RESPONSIVE WORKBENCHES — viewport-aware desktop + touch-first mobile
+   ================================================================ */
+/* Keep ambient decorative layers inside the viewport; they are visual-only. */
+.cinematic-backdrop { overflow: clip; }
+.cinematic-wash, .cinematic-grid { inset: 0; }
+.hero-visual { overflow: hidden; }
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .header-inner { gap: 14px; }
+  .primary-nav { gap: 10px; }
+  .primary-nav a { font-size: 10px; }
+  .header-actions { gap: 10px; }
+  .header-cta { display: none; }
+}
+
+:root {
+  --workbench-max: 1960px;
+  --workbench-gutter: clamp(20px, 3.2vw, 64px);
+  --workbench-terminal: clamp(292px, 29vw, 420px);
+}
+
+/* Expand only the interactive modules, keeping editorial copy readable. */
+.section .container > .story-module,
+.section .container > .projects-story,
+.contact-layout > .contact-workbench {
+  width: min(var(--workbench-max), calc(100vw - var(--workbench-gutter) * 2));
+  margin-left: calc((100% - min(var(--workbench-max), calc(100vw - var(--workbench-gutter) * 2))) / 2);
+  margin-right: calc((100% - min(var(--workbench-max), calc(100vw - var(--workbench-gutter) * 2))) / 2);
+}
+.section .container > .projects-story { margin-top: clamp(28px, 4vw, 52px); }
+.projects-story > .projects-workbench { width: 100%; margin: 0; }
+.story-module:not(.projects-workbench) {
+  grid-template-columns: var(--workbench-terminal) minmax(0, 1fr);
+  gap: clamp(12px, 1.35vw, 22px);
+}
+.story-module:not(.projects-workbench) .story-terminal-panel,
+.story-module:not(.projects-workbench) .story-detail-window,
+.contact-detail-window {
+  min-height: clamp(410px, 54svh, 700px);
+}
+.story-terminal-panel { min-height: clamp(410px, 54svh, 700px); }
+.story-terminal-top, .story-detail-top, .project-window-top {
+  min-height: 46px;
+  padding-inline: clamp(13px, 1.25vw, 20px);
+  font-size: clamp(8px, .58vw, 10px);
+}
+.story-terminal-prompt { padding: 18px clamp(15px, 1.5vw, 23px) 8px; font-size: clamp(9px, .68vw, 11px); }
+.story-command-list { align-content: center; gap: clamp(7px, .65vw, 10px); padding: clamp(12px, 1.1vw, 17px); }
+.story-choice {
+  grid-template-columns: 26px minmax(0, 1fr) 18px;
+  gap: 10px;
+  min-height: 72px;
+  padding: clamp(10px, .85vw, 14px);
+}
+.story-choice-index { font-size: 9px; }
+.story-choice-main b { font-size: clamp(9px, .67vw, 11px); }
+.story-choice-main small { font-size: clamp(8px, .59vw, 10px); line-height: 1.55; }
+.story-terminal-foot, .story-detail-bottom, .project-window-bottom {
+  min-height: 38px;
+  padding: 9px clamp(13px, 1.25vw, 20px);
+  font-size: clamp(7px, .54vw, 9px);
+}
+.story-detail-content { padding: clamp(26px, 3vw, 54px); }
+.story-detail-content h3 { font-size: clamp(25px, 2.15vw, 42px); }
+.story-detail-content p { max-width: 760px; font-size: clamp(13px, .9vw, 16px); line-height: 1.85; }
+.story-detail-tags { gap: 8px; margin-top: clamp(20px, 2vw, 30px); }
+.story-detail-tags span { font-size: clamp(8px, .62vw, 10px); padding: 8px 11px; }
+
+/* The project window grows with the visible browser area instead of staying a fixed card. */
+.story-module.projects-workbench {
+  grid-template-columns: var(--workbench-terminal) minmax(0, 1fr);
+  gap: clamp(12px, 1.35vw, 22px);
+}
+.projects-workbench .story-terminal-panel,
+.project-detail-window { min-height: clamp(460px, 64svh, 860px); }
+.project-preview-screen .project-card { min-height: clamp(460px, 64svh, 860px); }
+.project-preview-screen .project-visual { min-height: clamp(460px, 64svh, 860px); }
+.project-preview-screen .project-info { padding: clamp(24px, 2.6vw, 48px); }
+.project-preview-screen .project-info h3 { font-size: clamp(20px, 1.75vw, 34px); }
+.project-preview-screen .project-info > p { font-size: clamp(12px, .85vw, 16px); line-height: 1.8; }
+.project-preview-screen .project-outcome { font-size: clamp(10px, .72vw, 13px); line-height: 1.7; }
+.project-preview-screen .project-tags span { font-size: clamp(9px, .64vw, 11px); }
+.project-window-title { font-size: clamp(8px, .62vw, 10px); }
+.project-nav-button { width: 38px; height: 34px; font-size: 16px; }
+.project-scroll-step { height: 57vh; min-height: 340px; }
+
+/* Skills and education now lead with their terminal workbenches; legacy grids remain
+   available as a no-JavaScript fallback but are not duplicated in the active UI. */
+html.js-ready #expertise .expertise-grid,
+html.js-ready #experience .experience-layout { display: none; }
+#expertise .toolkit-row { margin-top: clamp(22px, 3vw, 38px); }
+
+/* Contact workbench uses the exact same two-pane interaction language. */
+#contact .contact-copy { max-width: 900px; }
+#contact .contact-links { display: none !important; }
+.contact-workbench { margin-top: clamp(30px, 4vw, 54px); }
+.contact-command-list .story-choice { min-height: 76px; }
+.contact-choice-icon {
+  width: 27px; height: 27px; display: grid; place-items: center;
+  border: 1px solid rgba(120,224,173,.24); border-radius: 5px;
+  color: #a2e9ba; background: rgba(120,224,173,.06);
+  font: 700 9px/1 var(--font-mono); letter-spacing: -.04em;
+}
+.contact-choice-icon svg { width: 17px; height: 17px; display: block; fill: currentColor; }
+.contact-choice-brand {
+  width: 26px; height: 26px; display: grid; place-items: center;
+  border: 1px solid rgba(120,224,173,.24); border-radius: 6px;
+  color: #a2e9ba; background: rgba(120,224,173,.06);
+  font: 700 8px/1 var(--font-mono); letter-spacing: -.04em;
+}
+.contact-choice { grid-template-columns: 23px 28px minmax(0,1fr) 16px; }
+
+.contact-detail-content {
+  display: flex; flex: 1; flex-direction: column; align-items: flex-start;
+  justify-content: center; padding: clamp(25px, 3vw, 54px);
+}
+.contact-brand-mark {
+  width: clamp(54px, 5.5vw, 82px); height: clamp(54px, 5.5vw, 82px);
+  display: grid; place-items: center; margin-bottom: clamp(20px, 2vw, 30px);
+  border: 1px solid rgba(120,224,173,.32); border-radius: 18px;
+  color: #a1f0bd; background: radial-gradient(circle at 35% 25%, rgba(120,224,173,.16), rgba(120,224,173,.025));
+  box-shadow: 0 0 34px rgba(120,224,173,.08), inset 0 1px rgba(255,255,255,.04);
+  font: 700 clamp(17px, 1.6vw, 24px)/1 var(--font-mono);
+}
+.contact-detail-content .story-detail-eyebrow { margin-bottom: 12px; }
+.contact-detail-content h3 { margin: 0 0 12px; color: #edf6ef; font: 600 clamp(27px, 2.25vw, 42px)/1.15 var(--font-display); letter-spacing: -.045em; }
+.contact-detail-content p { max-width: 680px; margin: 0; color: #9bab9f; font-size: clamp(13px, .9vw, 16px); line-height: 1.8; }
+.contact-handle { margin-top: 18px; color: #85a391; font: clamp(9px, .67vw, 11px)/1.6 var(--font-mono); overflow-wrap: anywhere; }
+.contact-action {
+  min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+  margin-top: 26px; padding: 0 18px; border: 1px solid rgba(120,224,173,.38); border-radius: 4px;
+  color: #c5f5d4; background: rgba(120,224,173,.08); font: 10px var(--font-mono);
+  transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.contact-action:hover { background: rgba(120,224,173,.15); border-color: rgba(120,224,173,.7); transform: translateY(-2px); }
+.contact-action span { color: #8be6ad; font-size: 14px; }
+
+/* Tablet: preserve two columns until the actual space becomes too narrow. */
+@media (max-width: 1080px) and (min-width: 761px) {
+  :root { --workbench-terminal: 270px; }
+  .story-module:not(.projects-workbench), .story-module.projects-workbench { grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr); }
+  .project-preview-screen .project-card { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+  .project-preview-screen .project-info { padding: 22px; }
+  .project-preview-screen .project-visual { min-height: clamp(430px, 60svh, 620px); }
+  .project-preview-screen .project-card, .project-detail-window, .projects-workbench .story-terminal-panel { min-height: clamp(430px, 60svh, 620px); }
+}
+
+/* Compact landscape tablets: keep terminal + viewer, but stack the project preview internally. */
+@media (max-width: 900px) and (min-width: 761px) {
+  .project-preview-screen .project-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .project-preview-screen .project-visual { min-height: 230px; border-right: 0; border-bottom: 1px solid rgba(120,224,173,.13); }
+  .project-preview-screen .project-info { min-height: 270px; padding: 22px; }
+  .project-preview-screen .project-info h3 { font-size: 22px; }
+  .project-preview-screen .project-info > p { font-size: 11px; }
+}
+
+/* Mobile: horizontally scrollable command rail, then a readable detail window. */
+@media (max-width: 760px) {
+  :root { --workbench-gutter: 15px; }
+  .section .container > .story-module,
+  .section .container > .projects-story,
+  .contact-layout > .contact-workbench {
+    width: calc(100vw - 30px);
+    margin-left: calc((100% - (100vw - 30px)) / 2);
+    margin-right: calc((100% - (100vw - 30px)) / 2);
+  }
+  .story-module, .story-module.projects-workbench {
+    position: relative; top: auto; grid-template-columns: minmax(0, 1fr); gap: 11px;
+  }
+  .projects-story > .projects-workbench { width: 100%; margin: 0; }
+  .story-terminal-panel, .story-module:not(.projects-workbench) .story-terminal-panel,
+  .story-module:not(.projects-workbench) .story-detail-window,
+  .projects-workbench .story-terminal-panel, .project-detail-window, .contact-detail-window {
+    min-height: 0; height: auto;
+  }
+  .story-terminal-top, .story-detail-top, .project-window-top {
+    min-height: 42px; padding-inline: 12px; gap: 8px; font-size: 8px;
+  }
+  .story-terminal-prompt { padding: 14px 13px 5px; font-size: 9px; overflow-wrap: anywhere; }
+  .story-command-list, .project-command-list, .contact-command-list {
+    display: flex; flex-direction: row; align-items: stretch; gap: 8px;
+    max-width: 100%; padding: 11px 12px 14px; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin;
+    scrollbar-color: rgba(120,224,173,.35) transparent;
+  }
+  .story-choice, .project-choice, .contact-command-list .story-choice {
+    flex: 0 0 min(76vw, 258px); width: min(76vw, 258px); min-height: 82px;
+    grid-template-columns: 24px minmax(0,1fr) 16px; gap: 8px; padding: 11px 10px;
+    scroll-snap-align: start; border-color: rgba(120,224,173,.11);
+  }
+  .contact-command-list .contact-choice { grid-template-columns: 22px 27px minmax(0,1fr) 15px; }
+  .contact-choice-brand { width: 25px; height: 25px; }
+  .story-choice-main b { font-size: 9px; line-height: 1.45; }
+  .story-choice-main small { font-size: 8px; line-height: 1.5; -webkit-line-clamp: 2; }
+  .story-terminal-foot, .story-detail-bottom, .project-window-bottom { min-height: 34px; padding: 8px 12px; font-size: 7px; }
+  .story-detail-window, .contact-detail-window { min-height: 285px !important; }
+  .story-detail-content { min-height: 245px; padding: 25px 20px; }
+  .story-detail-eyebrow { font-size: 8px; }
+  .story-detail-content h3 { font-size: clamp(23px, 7vw, 30px); }
+  .story-detail-content p { font-size: 12px; line-height: 1.75; }
+  .story-detail-tags { margin-top: 18px; }
+  .story-detail-tags span { font-size: 8px; }
+  .projects-workbench .story-terminal-panel { min-height: 0; }
+  .project-detail-window { min-height: 0; }
+  .project-window-top { grid-template-columns: auto minmax(0,1fr) auto; }
+  .project-nav-button { width: 40px; height: 38px; }
+  .project-preview-screen { min-height: 0; display: block; overflow: hidden; }
+  .project-preview-screen .project-card { min-height: 0; height: auto; grid-template-columns: minmax(0,1fr); }
+  .project-preview-screen .project-visual { min-height: clamp(210px, 62vw, 300px); border-right: 0; border-bottom: 1px solid rgba(120,224,173,.13); }
+  .project-preview-screen .project-info { min-height: 0; padding: 23px 19px 25px; }
+  .project-preview-screen .project-info h3 { font-size: clamp(21px, 6vw, 27px); line-height: 1.2; }
+  .project-preview-screen .project-info > p { font-size: 12px; line-height: 1.75; }
+  .project-preview-screen .project-outcome { font-size: 10px; line-height: 1.65; }
+  .project-preview-screen .project-tags span { font-size: 8px; }
+  .project-scroll-steps { display: none; }
+  .contact-detail-content { min-height: 290px; padding: 24px 20px; }
+  .contact-brand-mark { width: 54px; height: 54px; margin-bottom: 18px; border-radius: 14px; font-size: 18px; }
+  .contact-detail-content h3 { font-size: clamp(24px, 7vw, 31px); }
+  .contact-detail-content p { font-size: 12px; line-height: 1.7; }
+  .contact-handle { font-size: 9px; }
+  .contact-action { min-height: 46px; margin-top: 21px; padding-inline: 16px; }
+  #contact .contact-copy { max-width: none; }
+  #expertise .toolkit-row { margin-top: 22px; }
+}
+
+@media (max-width: 390px) {
+  .story-terminal-top, .story-detail-top, .project-window-top { font-size: 7px; }
+  .story-terminal-dots, .story-detail-dots { gap: 4px; }
+  .story-choice, .project-choice { flex-basis: min(82vw, 245px); width: min(82vw, 245px); }
+  .project-window-title { font-size: 7px; }
+  .project-window-bottom { font-size: 6px; }
+  .contact-detail-content { padding-inline: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-choice, .contact-action, .project-nav-button { transition: none !important; }
+}
+
+/* Final viewport guardrails: contain decorative scene layers without disabling vertical scroll. */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip !important;
+}
+
+/* On phones, every workbench becomes a real one-column layout. The terminal is a
+   horizontally swipeable command rail; the selected content gets the full width. */
+@media (max-width: 760px) {
+  .story-module:not(.projects-workbench) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .story-module:not(.projects-workbench) > .story-terminal-panel,
+  .story-module:not(.projects-workbench) > .story-detail-window,
+  .contact-workbench > .story-terminal-panel,
+  .contact-workbench > .contact-detail-window {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .story-module:not(.projects-workbench) .story-detail-window,
+  .contact-workbench .contact-detail-window {
+    min-height: 285px !important;
+  }
+  .story-command-list,
+  .project-command-list,
+  .contact-command-list {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+  }
+  .story-choice,
+  .project-choice,
+  .contact-command-list .story-choice {
+    flex: 0 0 min(76vw, 258px);
+    min-width: min(76vw, 258px);
+  }
+}

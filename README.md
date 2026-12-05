@@ -11,15 +11,17 @@ Dark Cybersecurity Editorial + Ambient Network. The site uses a scroll-driven vi
 - Optional intro sequence with skip control
 - Lenis smooth scrolling with native-scroll fallback
 - GSAP + ScrollTrigger chapter transitions
-- Side-by-side terminal/detail modules for profile, skills, projects, and education
+- Side-by-side terminal/detail modules for profile, skills, projects, education, and contact channels
 - Project showcase: a sticky terminal index, one selected project window, previous/next controls, swipe navigation, and active-project highlighting tied to page scroll
 - Project selection from the terminal opens the corresponding project in the adjacent detail window
+- Skills and education use the same command-index / detail-window pattern; the selected topic fills the companion panel
+- Contact workbench presents validated GitHub, Telegram, Instagram, and email channels as selectable terminal entries with direct links
 - Network-topology SVG uses explicit no-fill strokes to avoid black filled-path artifacts
 - Ambient network canvas and layered cinematic background
 - Compact interactive portfolio terminal with a fixed local command allow-list
 - RU/EN language switch
 - Five project descriptions, education, certificates, three PDF resumes, and contact links
-- Reduced-motion support and responsive layout
+- Reduced-motion support and viewport-aware layout: large desktop workbenches expand beyond the reading-width container; on phones, terminal entries become horizontally scrollable touch tabs above a vertically stacked detail window
 - No React build step required; the page remains a static GitHub Pages site
 
 ## Animation dependencies
