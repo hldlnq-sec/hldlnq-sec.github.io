@@ -77,6 +77,39 @@ try { applyTheme(localStorage.getItem("hldlnq-theme") || "light"); } catch { app
 themeToggle?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
+let navIndicator = primaryNav?.querySelector(".nav-indicator") || null;
+let activeNavLink = primaryNav?.querySelector('a[href^="#"]') || null;
+
+function positionNavIndicator(link) {
+  if (!primaryNav || !navIndicator || !link || window.innerWidth <= 860) return;
+  const navRect = primaryNav.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+  navIndicator.style.width = `${linkRect.width}px`;
+  navIndicator.style.height = `${linkRect.height}px`;
+  navIndicator.style.transform = `translate3d(${linkRect.left - navRect.left}px, ${linkRect.top - navRect.top}px, 0)`;
+  navIndicator.classList.add("is-positioned");
+}
+
+function setActiveNav(link) {
+  if (!link) return;
+  activeNavLink = link;
+  primaryNav?.querySelectorAll('a[href^="#"]').forEach((item) => {
+    const active = item === link;
+    item.classList.toggle("is-active", active);
+    if (active) item.setAttribute("aria-current", "location");
+    else item.removeAttribute("aria-current");
+  });
+  positionNavIndicator(link);
+}
+
+if (primaryNav) {
+  primaryNav.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => setActiveNav(link));
+  });
+  requestAnimationFrame(() => setActiveNav(activeNavLink));
+  window.addEventListener("resize", () => requestAnimationFrame(() => positionNavIndicator(activeNavLink)));
+  document.documentElement.addEventListener("langchange", () => requestAnimationFrame(() => positionNavIndicator(activeNavLink)));
+}
 
 const profileValues = () => ({
   name: PROFILE.name,
@@ -227,15 +260,17 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.12, rootMargin: "-12% 0px -18% 0px" });
   document.querySelectorAll("main > section[id]").forEach((section) => sectionObserver.observe(section));
 
-  const navLinks = [...document.querySelectorAll(".primary-nav a")];
-  const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const navPairs = [...(primaryNav?.querySelectorAll('a[href^="#"]') || [])]
+    .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+    .filter((item) => item.section);
   const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
-    });
-  }, { rootMargin: "-34% 0px -56% 0px", threshold: 0 });
-  sections.forEach((section) => navObserver.observe(section));
+    const visible = entries.filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    const match = navPairs.find((item) => item.section === visible.target);
+    if (match) setActiveNav(match.link);
+  }, { rootMargin: "-36% 0px -54% 0px", threshold: [0, 0.12, 0.35, 0.6] });
+  navPairs.forEach((item) => navObserver.observe(item.section));
 } else {
   revealTargets.forEach((el) => el.classList.add("is-visible"));
   document.querySelectorAll(".section").forEach((section) => section.classList.add("is-in-view"));

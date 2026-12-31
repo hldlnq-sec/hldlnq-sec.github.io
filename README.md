@@ -42,3 +42,9 @@ python -m http.server 8000
 ## Перед публикацией
 
 Проверьте личные данные и контакты в `js/script.js`. Убедитесь, что все четыре PDF предназначены для публичного распространения и не содержат незаполненных полей или конфиденциальной информации. Проверьте отображение на широком мониторе, планшете и телефоне.
+
+## Navigation and visual structure
+
+The main navigation is presented as a centered capsule. Its dark-green active marker moves between the section links and follows the visitor's scroll position. On smaller screens, the links open in a compact rounded menu.
+
+Major section number/kicker strips have been removed. The content hierarchy is carried by the actual section headings, and the alternating white/soft-gray section backgrounds are retained. Terminal panels use a deep forest-green accent instead of bright neon green.
