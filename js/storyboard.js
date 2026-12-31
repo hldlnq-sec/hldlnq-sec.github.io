@@ -308,7 +308,7 @@
     });
   }
   gsap.utils.toArray('[data-scene]').forEach((section) => {
-    const group = section.querySelectorAll('.section-heading, .about-layout, .university-layout, .expertise-grid, .terminal-layout, .experience-layout, .resume-panel, .contact-layout');
+    const group = section.querySelectorAll('.section-heading, .about-layout, .university-layout, .expertise-grid, .terminal-layout, .experience-layout, .resume-panel, .resume-layout, .contact-layout');
     if (!group.length) return;
     gsap.fromTo(group, { y: 28, autoAlpha: 0 }, {
       y: 0, autoAlpha: 1, duration: 0.78, stagger: 0.075, ease: 'power2.out',
