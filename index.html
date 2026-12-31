@@ -4,36 +4,27 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#030705" name="theme-color"/>
+<meta content="#f4f4f0" name="theme-color"/>
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
-<meta content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://cdn.jsdelivr.net; form-action 'self'; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/>
-<meta content="Портфолио начинающего специалиста по информационной безопасности: сетевые технологии, Linux, основы тестирования на проникновение, проекты, образование и интерактивные терминальные панели." name="description"/>
+<meta content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://cdn.jsdelivr.net https://api.github.com; form-action 'self'; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/>
+<meta content="Портфолио студента информационной безопасности БГУИР: компьютерные сети, Linux, CTF и публичные проекты на GitHub." name="description"/>
 <meta content="HLDLNQ-SEC — Cybersecurity Portfolio" property="og:title"/>
-<meta content="Information Security Student | Network Security | Pentest Foundations" property="og:description"/>
+<meta content="Information Security Student at BSUIR | Networking | Linux | CTF" property="og:description"/>
 <meta content="website" property="og:type"/>
 <title>HLDLNQ-SEC — Cybersecurity Portfolio</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.css" rel="stylesheet"/>
+<link href="css/refresh.css" rel="stylesheet"/>
 <script defer="" src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script defer="" src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
 <script defer="" src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
 <script defer="" src="js/script.js"></script>
+<script defer="" src="js/github-projects.js"></script>
 <script defer="" src="js/storyboard.js"></script>
 </head>
-<body><div aria-hidden="true" class="cinematic-backdrop"><div class="cinematic-scene scene-intro"></div><div class="cinematic-scene scene-profile"></div><div class="cinematic-scene scene-university"></div><div class="cinematic-scene scene-skills"></div><div class="cinematic-scene scene-terminal"></div><div class="cinematic-scene scene-projects"></div><div class="cinematic-scene scene-education"></div><div class="cinematic-scene scene-resume"></div><div class="cinematic-scene scene-contact"></div><div class="cinematic-wash"></div><div class="cinematic-grid"></div><div class="cinematic-vignette"></div></div><div aria-label="Portfolio introduction" class="intro-screen" id="intro-screen">
-<div aria-hidden="true" class="intro-grid"></div>
-<div class="intro-content">
-<div class="intro-mark">&lt;/&gt;</div>
-<p class="intro-kicker">HLDLNQ-SEC <span>/ DIGITAL PROFILE</span></p>
-<h1>SECURITY<br/><span>IN PROGRESS</span></h1>
-<div class="intro-loader"><span></span></div>
-<p class="intro-status"><span class="tiny-dot"></span><span data-i18n="introStatus">INITIALIZING PORTFOLIO ENVIRONMENT</span></p>
-<button data-i18n="introSkip" id="intro-skip" type="button">SKIP INTRO ↗</button>
-</div>
-</div>
-<canvas aria-hidden="true" class="ambient-field" id="ambient-field"></canvas><a class="skip-link" data-i18n="skip" href="#main">Перейти к содержанию</a>
+<body><div aria-hidden="true" class="cinematic-backdrop"><div class="cinematic-scene scene-intro"></div><div class="cinematic-scene scene-profile"></div><div class="cinematic-scene scene-university"></div><div class="cinematic-scene scene-skills"></div><div class="cinematic-scene scene-terminal"></div><div class="cinematic-scene scene-projects"></div><div class="cinematic-scene scene-education"></div><div class="cinematic-scene scene-resume"></div><div class="cinematic-scene scene-contact"></div><div class="cinematic-wash"></div><div class="cinematic-grid"></div><div class="cinematic-vignette"></div></div><a class="skip-link" data-i18n="skip" href="#main">Перейти к содержанию</a>
 <div aria-hidden="true" class="page-grid"></div>
 <div aria-hidden="true" class="scroll-progress" id="scroll-progress"><span></span></div>
 <header class="site-header" id="top">
@@ -45,8 +36,16 @@
 <button aria-controls="primary-nav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
-<nav aria-label="Основная навигация" class="primary-nav" id="primary-nav"><a data-i18n="navAbout" href="#about">Обо мне</a><a data-i18n="navExpertise" href="#expertise">Компетенции</a><a data-i18n="navProjects" href="#projects">Проекты</a><a data-i18n="navResume" href="#resume">Резюме</a><a data-i18n="navEducation" href="#experience">Образование</a><a data-i18n="navContact" href="#contact">Контакты</a></nav>
+<nav aria-label="Основная навигация" class="primary-nav" id="primary-nav">
+<a data-i18n="navAbout" href="#about">Обо мне</a>
+<a data-i18n="navExperience" href="#university">Образование</a>
+<a data-i18n="navExpertise" href="#expertise">Навыки</a>
+<a data-i18n="navProjects" href="#projects">Проекты</a>
+<a class="nav-external" href="https://github.com/hldlnq-sec" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+<a data-i18n="navPlayground" href="#terminal-section">Playground</a>
+</nav>
 <div class="header-actions">
+<button aria-label="Переключить тему" class="theme-toggle" type="button" aria-pressed="false"><span aria-hidden="true" data-theme-symbol>☾</span></button>
 <button aria-label="Switch language" aria-live="polite" class="language-toggle" type="button">
 <span class="lang-current">RU</span><span class="lang-divider">/</span><span class="lang-next">EN</span>
 </button>
@@ -97,11 +96,11 @@
 <div class="visual-coordinate">LAB / 01<br/>LOCAL NODE</div>
 </div>
 </div>
-<div class="container hero-bottom"><span data-i18n="heroScroll">ЛИСТАЙТЕ, ЧТОБЫ ИЗУЧИТЬ ПРОФИЛЬ</span><span class="scroll-line"></span><span>01 — 09</span></div>
+<div class="container hero-bottom"><span data-i18n="heroScroll">ЛИСТАЙТЕ, ЧТОБЫ ИЗУЧИТЬ ПРОФИЛЬ</span><span class="scroll-line"></span><span>01 — 08</span></div>
 </section>
 <section aria-label="Основные направления" class="signal-strip">
 <div class="container signal-inner">
-<span>INFORMATION SECURITY</span><b>✳</b><span>NETWORKING</span><b>✳</b><span>LINUX</span><b>✳</b><span>SECURITY LABS</span><b>✳</b><span>CONTINUOUS LEARNING</span>
+<span>INFORMATION SECURITY</span><b>·</b><span>NETWORKING</span><b>·</b><span>LINUX</span><b>·</b><span>SECURITY LABS</span><b>·</b><span>CTF / OPEN SOURCE</span>
 </div>
 </section>
 <section class="section section-about" data-scene="profile" id="about" tabindex="-1">
@@ -124,7 +123,7 @@
 </div>
 <div class="story-module" data-story-module="profile">
 <aside aria-label="Навигационная терминальная панель" class="story-terminal-panel">
-<div class="story-terminal-top"><span aria-hidden="true" class="story-terminal-dots"><i></i><i></i><i></i></span><span>HLDLNQ-SEC / SHELL</span><span class="story-terminal-state"><i></i> ONLINE</span></div>
+<div class="story-terminal-top"><span aria-hidden="true" class="story-terminal-dots"><i></i><i></i><i></i></span><span>HLDLNQ-SEC / SHELL</span><span class="story-terminal-state"><i></i> LOCAL VIEW</span></div>
 <div class="story-terminal-prompt"><span>guest@hldlnq-sec</span>:<b>~/profile</b>$ <span class="story-terminal-command">whoami --profile</span></div>
 <div class="story-command-list"><button aria-pressed="false" class="story-choice" data-detail-copy-en="Information Security student at BSUIR. Building technical foundations in security and reinforcing them through hands-on study." data-detail-copy-ru="Студент факультета информационной безопасности БГУИР. Изучаю технические основы защиты информации и закрепляю знания учебной практикой." data-detail-hint-en="Information Security student at BSUIR. Building technical foundations in security and reinforcing th" data-detail-hint-ru="Студент факультета информационной безопасности БГУИР. Изучаю технические основы защиты информации и " data-detail-tags-en="BSUIR|Information Security|Student profile" data-detail-tags-ru="BSUIR|Information Security|Student profile" data-detail-title-en="Security profile" data-detail-title-ru="Профиль специалиста" data-module-choice="identity" type="button">
 <span class="story-choice-index">01</span>
@@ -179,53 +178,74 @@
 </div></section>
 <section class="section section-expertise" data-scene="skills" id="expertise" tabindex="-1">
 <div class="container">
-<div class="section-heading"><span class="section-index">03 / <span data-i18n="expertiseIndex">КОМПЕТЕНЦИИ</span></span><span class="section-kicker" data-i18n="expertiseKicker">ЧТО Я ИЗУЧАЮ</span></div>
-<div class="section-intro-row"><h2 data-i18n="expertiseTitle">Техническая база<br/>и <span class="text-accent">направления развития.</span></h2><p data-i18n="expertiseLead">Мои текущие знания и учебная практика. Уровень навыков — начальный; список отражает технологии, с которыми я знакомлюсь и работаю в учебной среде.</p></div><div class="story-module" data-story-module="skills">
-<aside aria-label="Навигационная терминальная панель" class="story-terminal-panel">
-<div class="story-terminal-top"><span aria-hidden="true" class="story-terminal-dots"><i></i><i></i><i></i></span><span>HLDLNQ-SEC / SHELL</span><span class="story-terminal-state"><i></i> ONLINE</span></div>
-<div class="story-terminal-prompt"><span>guest@hldlnq-sec</span>:<b>~/skills</b>$ <span class="story-terminal-command">skills --summary</span></div>
-<div class="story-command-list"><button aria-pressed="false" class="story-choice" data-detail-copy-en="Networking foundations: OSI and TCP/IP, IPv4/IPv6, DNS, DHCP, HTTP/HTTPS, basic configuration, and connectivity checks." data-detail-copy-ru="Основы сетевой архитектуры и взаимодействия устройств: модели OSI и TCP/IP, IPv4/IPv6, DNS, DHCP, HTTP/HTTPS, настройка и проверка соединений." data-detail-hint-en="Networking foundations: OSI and TCP/IP, IPv4/IPv6, DNS, DHCP, HTTP/HTTPS, basic configuration, and c" data-detail-hint-ru="Основы сетевой архитектуры и взаимодействия устройств: модели OSI и TCP/IP, IPv4/IPv6, DNS, DHCP, HT" data-detail-tags-en="OSI|TCP/IP|IPv4 / IPv6|Packet Tracer" data-detail-tags-ru="OSI|TCP/IP|IPv4 / IPv6|Packet Tracer" data-detail-title-en="Networking" data-detail-title-ru="Сетевые технологии" data-module-choice="network" type="button">
-<span class="story-choice-index">01</span>
-<span class="story-choice-main"><b>network --summary</b><small data-choice-hint="">Основы сетевой архитектуры и взаимодействия устройств: модели OSI и TCP/IP, IPv4/IPv6, DNS, DHCP, HT</small></span>
-<span aria-hidden="true" class="story-choice-arrow">↗</span>
-</button><button aria-pressed="false" class="story-choice" data-detail-copy-en="Studying information-security principles, security models, introductory vulnerability-analysis approaches, and OSINT foundations." data-detail-copy-ru="Изучаю базовые принципы информационной безопасности, модели безопасности, вводные подходы к анализу уязвимостей и основы OSINT." data-detail-hint-en="Studying information-security principles, security models, introductory vulnerability-analysis appro" data-detail-hint-ru="Изучаю базовые принципы информационной безопасности, модели безопасности, вводные подходы к анализу " data-detail-tags-en="Security models|Vulnerability analysis|OSINT" data-detail-tags-ru="Security models|Vulnerability analysis|OSINT" data-detail-title-en="Cybersecurity" data-detail-title-ru="Информационная безопасность" data-module-choice="security" type="button">
-<span class="story-choice-index">02</span>
-<span class="story-choice-main"><b>security --summary</b><small data-choice-hint="">Изучаю базовые принципы информационной безопасности, модели безопасности, вводные подходы к анализу </small></span>
-<span aria-hidden="true" class="story-choice-arrow">↗</span>
-</button><button aria-pressed="false" class="story-choice" data-detail-copy-en="Working with Linux and Windows command lines; learning administration basics, system information, and security event logs." data-detail-copy-ru="Работаю с командной строкой Linux и Windows, изучаю основы администрирования, системную информацию и журналы событий безопасности." data-detail-hint-en="Working with Linux and Windows command lines; learning administration basics, system information, an" data-detail-hint-ru="Работаю с командной строкой Linux и Windows, изучаю основы администрирования, системную информацию и" data-detail-tags-en="Kali Linux|Windows|CLI|Event logs" data-detail-tags-ru="Kali Linux|Windows|CLI|Event logs" data-detail-title-en="Operating systems" data-detail-title-ru="Операционные системы" data-module-choice="systems" type="button">
-<span class="story-choice-index">03</span>
-<span class="story-choice-main"><b>systems --summary</b><small data-choice-hint="">Работаю с командной строкой Linux и Windows, изучаю основы администрирования, системную информацию и</small></span>
-<span aria-hidden="true" class="story-choice-arrow">↗</span>
-</button><button aria-pressed="false" class="story-choice" data-detail-copy-en="Learning controlled testing in a personal virtual lab, observing vulnerable-system behavior, and completing introductory CTF exercises." data-detail-copy-ru="Знакомлюсь с контролируемым тестированием в собственной виртуальной лаборатории, анализом поведения уязвимых систем и вводными CTF-заданиями." data-detail-hint-en="Learning controlled testing in a personal virtual lab, observing vulnerable-system behavior, and com" data-detail-hint-ru="Знакомлюсь с контролируемым тестированием в собственной виртуальной лаборатории, анализом поведения " data-detail-tags-en="Metasploitable|VirtualBox|CTF basics" data-detail-tags-ru="Metasploitable|VirtualBox|CTF basics" data-detail-title-en="Pentest foundations" data-detail-title-ru="Основы Pentest" data-module-choice="pentest" type="button">
-<span class="story-choice-index">04</span>
-<span class="story-choice-main"><b>pentest --foundations</b><small data-choice-hint="">Знакомлюсь с контролируемым тестированием в собственной виртуальной лаборатории, анализом поведения </small></span>
-<span aria-hidden="true" class="story-choice-arrow">↗</span>
-</button></div>
-<div class="story-terminal-foot"><span>SELECT ENTRY TO INSPECT</span><span>↑↓ · LOCAL</span></div>
-</aside>
-<section aria-live="polite" class="story-detail-window">
-<div class="story-detail-top"><span aria-hidden="true" class="story-detail-dots"><i></i><i></i><i></i></span><span class="story-detail-path">SKILLS / CAPABILITY.LOG</span><span class="story-detail-status"><i></i> READY</span></div>
-<div class="story-detail-content">
-<span class="story-detail-eyebrow">SKILLS / OVERVIEW</span>
-<h3 data-detail-title="">Сетевые технологии</h3>
-<p data-detail-copy="">Основы сетевой архитектуры и взаимодействия устройств: модели OSI и TCP/IP, IPv4/IPv6, DNS, DHCP, HTTP/HTTPS, настройка и проверка соединений.</p>
-<div class="story-detail-tags" data-detail-tags=""><span>OSI</span><span>TCP/IP</span><span>IPv4 / IPv6</span><span>Packet Tracer</span></div>
+<div class="section-heading"><span class="section-index">03 / <span data-i18n="expertiseIndex">НАВЫКИ</span></span><span class="section-kicker" data-i18n="expertiseKicker">ТЕХНИЧЕСКАЯ БАЗА</span></div>
+<div class="section-intro-row skills-intro"><h2 data-i18n="expertiseTitle">TECHNICAL<br/><span class="text-accent">TOOLKIT.</span></h2><p data-i18n="expertiseLead">Технологии и темы, с которыми я работаю в учебных проектах, лабораторных заданиях и самостоятельной практике. Уровень — начальный; список показывает текущую техническую базу, а не коммерческий опыт.</p></div>
+<div class="skills-domain-list">
+<article class="skills-domain-row">
+<div class="skills-domain-intro"><div class="domain-overline"><span>DOMAIN 01</span><span>06 ITEMS</span></div><h3 data-locale-ru="СЕТИ" data-locale-en="NETWORKING">СЕТИ</h3><p data-locale-ru="Модели и протоколы, адресация, базовая настройка и проверка сетевых соединений." data-locale-en="Models and protocols, addressing, basic configuration, and connectivity checks.">Модели и протоколы, адресация, базовая настройка и проверка сетевых соединений.</p></div>
+<div class="skills-domain-items">
+<div class="skill-entry"><span class="skill-symbol">OSI</span><span><b>OSI / TCP-IP</b><small data-locale-ru="Сетевые модели" data-locale-en="Network models">Сетевые модели</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">IP</span><span><b>IPv4 / IPv6</b><small data-locale-ru="Адресация" data-locale-en="Addressing">Адресация</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">DNS</span><span><b>DNS / DHCP</b><small data-locale-ru="Сетевые службы" data-locale-en="Network services">Сетевые службы</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">HTTP</span><span><b>HTTP / HTTPS</b><small data-locale-ru="Прикладные протоколы" data-locale-en="Application protocols">Прикладные протоколы</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">PT</span><span><b>Cisco Packet Tracer</b><small data-locale-ru="Сетевая практика" data-locale-en="Network practice">Сетевая практика</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">NET</span><span><b data-locale-ru="Диагностика сети" data-locale-en="Network troubleshooting">Диагностика сети</b><small data-locale-ru="Базовые проверки" data-locale-en="Basic checks">Базовые проверки</small></span></div>
+</div></article>
+<article class="skills-domain-row">
+<div class="skills-domain-intro"><div class="domain-overline"><span>DOMAIN 02</span><span>05 ITEMS</span></div><h3 data-locale-ru="БЕЗОПАСНОСТЬ" data-locale-en="SECURITY">БЕЗОПАСНОСТЬ</h3><p data-locale-ru="Базовые принципы ИБ, модели безопасности и вводные практики анализа и реагирования." data-locale-en="Information-security fundamentals, security models, and introductory analysis and response practice.">Базовые принципы ИБ, модели безопасности и вводные практики анализа и реагирования.</p></div>
+<div class="skills-domain-items">
+<div class="skill-entry"><span class="skill-symbol">SEC</span><span><b data-locale-ru="Основы ИБ" data-locale-en="Security fundamentals">Основы ИБ</b><small data-locale-ru="Принципы и модели" data-locale-en="Principles and models">Принципы и модели</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">VA</span><span><b data-locale-ru="Анализ уязвимостей" data-locale-en="Vulnerability analysis">Анализ уязвимостей</b><small data-locale-ru="Вводный уровень" data-locale-en="Foundational level">Вводный уровень</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">OSINT</span><span><b>OSINT</b><small data-locale-ru="Основы поиска информации" data-locale-en="Research fundamentals">Основы поиска информации</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">IR</span><span><b data-locale-ru="Реагирование на инциденты" data-locale-en="Incident response">Реагирование на инциденты</b><small data-locale-ru="Базовые сценарии" data-locale-en="Basic workflows">Базовые сценарии</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">CTF</span><span><b>CTF</b><small data-locale-ru="Учебные задания" data-locale-en="Practice challenges">Учебные задания</small></span></div>
+</div></article>
+<article class="skills-domain-row">
+<div class="skills-domain-intro"><div class="domain-overline"><span>DOMAIN 03</span><span>05 ITEMS</span></div><h3 data-locale-ru="СИСТЕМЫ И ЛАБОРАТОРИЯ" data-locale-en="SYSTEMS & LAB">СИСТЕМЫ И LAB</h3><p data-locale-ru="Работа с операционными системами и изолированной виртуальной средой для учебной практики." data-locale-en="Operating systems and an isolated virtual environment for hands-on learning.">Работа с операционными системами и изолированной виртуальной средой для учебной практики.</p></div>
+<div class="skills-domain-items">
+<div class="skill-entry"><span class="skill-symbol">LIN</span><span><b>Linux / Kali Linux</b><small data-locale-ru="Командная строка" data-locale-en="Command line">Командная строка</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">WIN</span><span><b>Windows</b><small data-locale-ru="Система и журналы событий" data-locale-en="System and event logs">Система и журналы событий</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">VB</span><span><b>VirtualBox</b><small data-locale-ru="Виртуализация" data-locale-en="Virtualization">Виртуализация</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">VM</span><span><b>Metasploitable</b><small data-locale-ru="Учебная целевая система" data-locale-en="Intentionally vulnerable lab target">Учебная целевая система</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">CLI</span><span><b data-locale-ru="Командная строка" data-locale-en="Command-line tools">Командная строка</b><small data-locale-ru="Linux и Windows" data-locale-en="Linux and Windows">Linux и Windows</small></span></div>
+</div></article>
+<article class="skills-domain-row">
+<div class="skills-domain-intro"><div class="domain-overline"><span>DOMAIN 04</span><span>03 ITEMS</span></div><h3 data-locale-ru="ТЕОРИЯ ИНФОРМАЦИИ" data-locale-en="INFORMATION THEORY">ТЕОРИЯ ИНФОРМАЦИИ</h3><p data-locale-ru="Учебные задачи на измерение информации и проверку ошибок в кодовых последовательностях." data-locale-en="Coursework involving information measurement and error checking in coded sequences.">Учебные задачи на измерение информации и проверку ошибок в кодовых последовательностях.</p></div>
+<div class="skills-domain-items">
+<div class="skill-entry"><span class="skill-symbol">H(X)</span><span><b data-locale-ru="Энтропия источника" data-locale-en="Source entropy">Энтропия источника</b><small data-locale-ru="Расчёт информации" data-locale-en="Information measurement">Расчёт информации</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">HCD</span><span><b data-locale-ru="Код Хэмминга" data-locale-en="Hamming code">Код Хэмминга</b><small data-locale-ru="Проверка и коррекция ошибок" data-locale-en="Error checking and correction">Проверка и коррекция ошибок</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">ALG</span><span><b data-locale-ru="Алгоритмы" data-locale-en="Algorithms">Алгоритмы</b><small data-locale-ru="Решение учебных задач" data-locale-en="Coursework problem-solving">Решение учебных задач</small></span></div>
+</div></article>
+<article class="skills-domain-row">
+<div class="skills-domain-intro"><div class="domain-overline"><span>DOMAIN 05</span><span>04 ITEMS</span></div><h3 data-locale-ru="РАЗРАБОТКА И ИНСТРУМЕНТЫ" data-locale-en="DEVELOPMENT & TOOLS">РАЗРАБОТКА И TOOLS</h3><p data-locale-ru="Основы программирования и инструменты, которые использую для учебных и личных проектов." data-locale-en="Programming fundamentals and tools used in coursework and personal projects.">Основы программирования и инструменты, которые использую для учебных и личных проектов.</p></div>
+<div class="skills-domain-items">
+<div class="skill-entry"><span class="skill-symbol">C</span><span><b>C</b><small data-locale-ru="Основы языка и алгоритмы" data-locale-en="Language fundamentals and algorithms">Основы языка и алгоритмы</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">PY</span><span><b>Python</b><small data-locale-ru="Учебная разработка и CTF Hub" data-locale-en="Learning projects and CTF Hub">Учебная разработка и CTF Hub</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">GIT</span><span><b>Git / GitHub</b><small data-locale-ru="Контроль версий" data-locale-en="Version control">Контроль версий</small></span></div>
+<div class="skill-entry"><span class="skill-symbol">IDE</span><span><b>VSCodium</b><small data-locale-ru="Среда разработки" data-locale-en="Development environment">Среда разработки</small></span></div>
+</div></article>
 </div>
-<div class="story-detail-bottom"><span data-detail-footer-en="SKILLS INDEXED" data-detail-footer-ru="КОМПЕТЕНЦИИ ИНДЕКСИРОВАНЫ">КОМПЕТЕНЦИИ ИНДЕКСИРОВАНЫ</span><span>UTF-8 · READ ONLY</span></div>
-</section>
+<p class="skills-footnote" data-locale-ru="Перечень отражает текущий учебный и практический опыт. Я не использую процентные шкалы, чтобы не создавать ложную оценку уровня владения технологиями." data-locale-en="This list reflects current study and practice. I avoid percentage ratings because they would imply a level of proficiency that has not been objectively assessed.">Перечень отражает текущий учебный и практический опыт. Я не использую процентные шкалы, чтобы не создавать ложную оценку уровня владения технологиями.</p>
+</div></section>
+<section class="section section-projects" data-scene="projects" id="projects" tabindex="-1">
+<div class="container">
+<div class="section-heading"><span class="section-index">04 / <span data-i18n="projectsIndex">ПРОЕКТЫ</span></span><span class="section-kicker" data-i18n="projectsKicker">PUBLIC REPOSITORIES</span></div>
+<div class="section-intro-row projects-intro"><h2 data-i18n="projectsTitle">SELECTED<br/><span class="text-accent">PROJECTS.</span></h2><p data-i18n="projectsLead">Четыре публичных репозитория. Открой исходный код и README каждого проекта; репозиторий портфолио исключён.</p></div>
+<div class="project-toolbar" data-project-showcase="">
+<div class="project-filters" aria-label="Фильтр проектов" role="group">
+<button class="is-active" data-project-filter="all" data-locale-ru="Все проекты" data-locale-en="All projects" aria-pressed="true" type="button">Все проекты <sup>04</sup></button>
+<button data-project-filter="security" data-locale-ru="Безопасность" data-locale-en="Security" aria-pressed="false" type="button">Безопасность</button>
+<button data-project-filter="theory" data-locale-ru="Теория информации" data-locale-en="Information theory" aria-pressed="false" type="button">Теория информации</button>
+<button data-project-filter="applications" data-locale-ru="Приложения" data-locale-en="Applications" aria-pressed="false" type="button">Приложения</button>
 </div>
-<div class="expertise-grid">
-<article class="expertise-card"><div class="card-topline"><span>01</span><span class="card-icon">⌁</span></div><h3>Network Security</h3><p data-i18n="skillNetwork">Основы сетевой архитектуры и взаимодействия устройств. OSI, TCP/IP, IPv4/IPv6, DNS, DHCP, HTTP/HTTPS, базовая настройка и проверка соединений.</p><div class="tag-list"><span>TCP/IP</span><span>IPv4 / IPv6</span><span>Packet Tracer</span></div></article>
-<article class="expertise-card"><div class="card-topline"><span>02</span><span class="card-icon">⛨</span></div><h3>Cybersecurity</h3><p data-i18n="skillCyber">Основы информационной безопасности, знакомство с анализом уязвимостей, моделями безопасности, цифровыми подписями и базовыми концепциями реагирования на инциденты.</p><div class="tag-list"><span>Vulnerability Assessment</span><span>Security Models</span><span>OSINT</span></div></article>
-<article class="expertise-card"><div class="card-topline"><span>03</span><span class="card-icon">&gt;_</span></div><h3>Linux &amp; Systems</h3><p data-i18n="skillLinux">Работа с командной строкой Linux и Windows, основы администрирования и изучение системной информации и событий безопасности Windows.</p><div class="tag-list"><span>Kali Linux</span><span>Windows</span><span>CLI</span></div></article>
-<article class="expertise-card"><div class="card-topline"><span>04</span><span class="card-icon">⌬</span></div><h3>Pentest Foundations</h3><p data-i18n="skillPentest">Знакомство с методами контролируемого тестирования в собственной лаборатории, анализом поведения уязвимых систем и вводными CTF-заданиями.</p><div class="tag-list"><span>Metasploitable</span><span>VirtualBox</span><span>CTF Basics</span></div></article>
+<div class="project-summary"><span>04</span><small data-locale-ru="ПУБЛИЧНЫХ РЕПОЗИТОРИЯ" data-locale-en="PUBLIC REPOSITORIES">ПУБЛИЧНЫХ РЕПОЗИТОРИЯ</small></div>
 </div>
-<div class="toolkit-row"><span class="toolkit-label" data-i18n="toolkitLabel">ИНСТРУМЕНТЫ И ТЕХНОЛОГИИ</span><div class="toolkit-items"><span>Kali Linux</span><span>Metasploitable</span><span>C</span><span>VirtualBox</span><span>VMware</span><span>Cisco Packet Tracer</span><span>VS Code</span></div></div>
-</div>
-</section>
+<div class="project-cases" aria-live="polite"><p class="projects-loading" data-locale-ru="Загружаю данные четырёх репозиториев…" data-locale-en="Loading the four repositories…">Загружаю данные четырёх репозиториев…</p></div>
+<div class="project-source-note"><span class="project-source-dot"></span><span data-project-source-status>GITHUB / LOADING</span><a href="https://github.com/hldlnq-sec" rel="noopener noreferrer" target="_blank">GITHUB PROFILE ↗</a></div>
+</div></section>
 <section class="section section-terminal" data-scene="terminal" id="terminal-section" tabindex="-1">
 <div class="container">
-<div class="section-heading"><span class="section-index">04 / <span data-i18n="terminalIndex">ИНТЕРАКТИВ</span></span><span class="section-kicker" data-i18n="terminalKicker">ПОПРОБУЙТЕ КОМАНДЫ</span></div>
+<div class="section-heading"><span class="section-index">05 / <span data-i18n="terminalIndex">ИНТЕРАКТИВ</span></span><span class="section-kicker" data-i18n="terminalKicker">ПОПРОБУЙТЕ КОМАНДЫ</span></div>
 <div class="terminal-layout">
 <div class="terminal-copy">
 <h2 data-i18n="terminalTitle">Загляните в мой <span class="text-accent">терминал.</span></h2>
@@ -250,59 +270,11 @@
 </div>
 </div>
 </section>
-<section class="section section-projects" data-scene="projects" id="projects" tabindex="-1">
-<div class="container">
-<div class="section-heading"><span class="section-index">06 / <span data-i18n="projectsIndex">ПРОЕКТЫ</span></span><span class="section-kicker" data-i18n="projectsKicker">ПРАКТИКА И ОБУЧЕНИЕ</span></div>
-<div class="section-intro-row"><h2 data-i18n="projectsTitle">Практика — мой способ<br/><span class="text-accent">закреплять знания.</span></h2><p data-i18n="projectsLead">Учебные и самостоятельные проекты, в которых я применяю изучаемые концепции. Описания отражают выполненную работу без преувеличения результатов.</p></div>
-<div class="projects-story" data-project-showcase="">
-<div class="story-module projects-workbench" data-story-module="projects">
-<aside aria-label="Терминальный список проектов" class="story-terminal-panel project-terminal-panel">
-<div class="story-terminal-top"><span aria-hidden="true" class="story-terminal-dots"><i></i><i></i><i></i></span><span>HLDLNQ-SEC / PROJECTS</span><span class="story-terminal-state"><i></i> ONLINE</span></div>
-<div class="story-terminal-prompt"><span>guest@hldlnq-sec</span>:<b>~/projects</b>$ <span class="story-terminal-command">ls -la</span></div>
-<div class="story-command-list project-command-list" id="project-command-list"></div>
-<div class="story-terminal-foot"><span data-project-terminal-status="">5 PROJECTS INDEXED</span><span>SELECT / OPEN</span></div>
-</aside>
-<section aria-label="Просмотр выбранного проекта" aria-live="polite" class="project-detail-window" data-i18n-aria="projectWindowLabel">
-<div class="project-window-top">
-<span aria-hidden="true" class="story-detail-dots"><i></i><i></i><i></i></span>
-<span class="project-window-title">PROJECT VIEWER / <b data-project-current-index="">01 / 05</b></span>
-<div class="project-window-controls"><button aria-label="Предыдущий проект" class="project-nav-button" data-i18n-aria="projectPrevLabel" data-project-prev="" type="button">←</button><button aria-label="Следующий проект" class="project-nav-button" data-i18n-aria="projectNextLabel" data-project-next="" type="button">→</button></div>
-</div>
-<div class="project-preview-screen" id="project-preview-screen">
-<div class="projects-list">
-<article class="project-card project-featured">
-<div class="project-visual lab-visual"><div class="lab-grid"></div><div class="lab-node node-kali"><span class="node-icon">⌁</span><b>KALI LINUX</b><small>ANALYSIS VM</small></div><div class="lab-connection"></div><div class="lab-node node-target"><span class="node-icon">◎</span><b>METASPLOITABLE</b><small>LAB TARGET</small></div><div class="lab-label">ISOLATED VIRTUAL LAB <span>01 / 05</span></div></div>
-<div class="project-info"><div class="project-type"><span data-i18n="projectPersonal">ЛИЧНЫЙ ПРОЕКТ</span><span class="project-number">01</span></div><h3>Virtual Cybersecurity Laboratory</h3><p data-i18n="projectLabText">Создал изолированную виртуальную среду для изучения анализа уязвимостей и контролируемого тестирования. Настроил Kali Linux и Metasploitable в VirtualBox, изучал поведение системы и сетевое взаимодействие в лабораторных условиях.</p><div class="project-tags"><span>VirtualBox</span><span>Kali Linux</span><span>Metasploitable</span></div><div class="project-outcome"><span data-i18n="outcomeLabel">РЕЗУЛЬТАТ</span><span data-i18n="outcomeLab">Практика работы с виртуализированной лабораторией и базовыми сценариями оценки уязвимостей.</span></div></div>
-</article>
-<article class="project-card">
-<div class="project-visual network-visual"><div aria-label="Схема учебной сети: маршрутизатор соединён с коммутатором, который соединён с двумя компьютерами" class="network-map network-map-fixed" role="img"><svg aria-hidden="true" class="topology-svg" focusable="false" preserveaspectratio="xMidYMid meet" viewbox="0 0 600 280"><path class="topology-link" d="M300 48 V112 M300 160 V192 H165 V220 M300 192 H435 V220" fill="none" stroke="rgba(103, 160, 187, 0.42)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path class="topology-link topology-link-dash" d="M300 48 V112 M300 160 V192 H165 V220 M300 192 H435 V220" fill="none" stroke="#78e0ad" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg><span class="net-device net-router">R1</span><span class="net-device net-switch">SW1</span><span class="net-device net-pc net-pc1">PC1</span><span class="net-device net-pc net-pc2">PC2</span></div><div class="lab-label">NETWORK TOPOLOGY <span>02 / 05</span></div></div>
-<div class="project-info"><div class="project-type"><span data-i18n="projectAcademic">УЧЕБНЫЙ / ТРЕНИНГОВЫЙ ПРОЕКТ</span><span class="project-number">02</span></div><h3>Network Fundamentals Laboratory</h3><p data-i18n="projectNetworkText">Выполнял упражнения по основам сетевой настройки и проверке связности в Cisco Packet Tracer. Работал с концепциями OSI и TCP/IP, адресацией IPv4/IPv6 и назначением DNS, DHCP, HTTP и HTTPS.</p><div class="project-tags"><span>Cisco Packet Tracer</span><span>OSI / TCP/IP</span><span>IPv4 / IPv6</span></div><div class="project-outcome"><span data-i18n="outcomeLabel">РЕЗУЛЬТАТ</span><span data-i18n="outcomeNetwork">Закрепление базовых принципов сетевой архитектуры, адресации и взаимодействия протоколов.</span></div></div>
-</article>
-<article class="project-card">
-<div class="project-visual windows-visual"><div class="windows-mark"><span></span><span></span><span></span><span></span></div><div class="log-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab-label">SYSTEM EVENT REVIEW <span>03 / 05</span></div></div>
-<div class="project-info"><div class="project-type"><span data-i18n="projectIndependent">САМОСТОЯТЕЛЬНОЕ ОБУЧЕНИЕ</span><span class="project-number">03</span></div><h3>Windows Security &amp; Incident Response</h3><p data-i18n="projectWindowsText">Изучал основы безопасности Windows и вводные концепции реагирования на инциденты. Практиковал работу с командной строкой, системной информацией и журналами, имеющими отношение к безопасности.</p><div class="project-tags"><span>Windows</span><span>Command Line</span><span>Event Logs</span></div><div class="project-outcome"><span data-i18n="outcomeLabel">РЕЗУЛЬТАТ</span><span data-i18n="outcomeWindows">Знакомство с источниками системной информации и базовыми подходами к анализу событий.</span></div></div>
-</article>
-<article class="project-card">
-<div class="project-visual ctf-visual"><div class="ctf-symbol">{<span> }</span></div><div class="ctf-lines"><span>01001000</span><span>01000001</span><span>01000011</span><span>01001011</span></div><div class="lab-label">CAPTURE THE FLAG <span>04 / 05</span></div></div>
-<div class="project-info"><div class="project-type"><span data-i18n="projectIndependent">САМОСТОЯТЕЛЬНОЕ ОБУЧЕНИЕ</span><span class="project-number">04</span></div><h3>Introductory CTF Practice &amp; OSINT</h3><p data-i18n="projectCtfText">Знакомился с вводными заданиями Capture The Flag, применяя базовые знания информационной безопасности и навыки решения задач. Самостоятельно изучал принципы OSINT и работу с общедоступной информацией.</p><div class="project-tags"><span>CTF Basics</span><span>OSINT Fundamentals</span><span>Problem Solving</span></div><div class="project-outcome"><span data-i18n="outcomeLabel">РЕЗУЛЬТАТ</span><span data-i18n="outcomeCtf">Первичное знакомство с форматом практических задач и методами анализа открытых источников.</span></div></div>
-</article>
-<article class="project-card project-compact">
-<div class="project-visual c-visual"><div class="c-code"><span>#include</span> <b>&lt;stdio.h&gt;</b><br/><em>int</em> main(<em>void</em>) {<br/><span class="c-indent">printf</span>(<i>"keep learning"</i>);<br/><span class="c-indent">return</span> 0;<br/>}</div><div class="lab-label">C PROGRAMMING <span>05 / 05</span></div></div>
-<div class="project-info"><div class="project-type"><span data-i18n="projectAcademic">УЧЕБНЫЙ ПРОЕКТ</span><span class="project-number">05</span></div><h3>Vacancy Recommendation System</h3><p data-i18n="projectCText">Разработал учебный проект на языке C для подбора и рекомендации подходящих вакансий. Применял алгоритмические концепции, реализовывал основную логику и обработку данных, тестировал функциональность.</p><div class="project-tags"><span>C</span><span>Algorithms</span><span>Data Processing</span></div></div>
-</article>
-</div></div>
-<div class="project-window-bottom"><span data-project-window-status="">PROJECT DETAILS / OPEN</span><span>← → · SWIPE · TERMINAL</span></div>
-</section>
-</div>
-<div aria-hidden="true" class="project-scroll-steps" id="project-scroll-steps"></div>
-</div>
-</div>
-</section>
 <section class="section section-experience" data-scene="education" id="experience" tabindex="-1">
 <div class="container">
-<div class="section-heading"><span class="section-index">07 / <span data-i18n="educationIndex">ОБРАЗОВАНИЕ</span></span><span class="section-kicker" data-i18n="educationKicker">ОБУЧЕНИЕ И СЕРТИФИКАТЫ</span></div><div class="story-module" data-story-module="education">
+<div class="section-heading"><span class="section-index">06 / <span data-i18n="educationIndex">ОБРАЗОВАНИЕ</span></span><span class="section-kicker" data-i18n="educationKicker">ОБУЧЕНИЕ И СЕРТИФИКАТЫ</span></div><div class="story-module" data-story-module="education">
 <aside aria-label="Навигационная терминальная панель" class="story-terminal-panel">
-<div class="story-terminal-top"><span aria-hidden="true" class="story-terminal-dots"><i></i><i></i><i></i></span><span>HLDLNQ-SEC / SHELL</span><span class="story-terminal-state"><i></i> ONLINE</span></div>
+<div class="story-terminal-top"><span aria-hidden="true" class="story-terminal-dots"><i></i><i></i><i></i></span><span>HLDLNQ-SEC / SHELL</span><span class="story-terminal-state"><i></i> LOCAL VIEW</span></div>
 <div class="story-terminal-prompt"><span>guest@hldlnq-sec</span>:<b>~/education</b>$ <span class="story-terminal-command">cat education.log</span></div>
 <div class="story-command-list"><button aria-pressed="false" class="story-choice" data-detail-copy-en="BSUIR, Faculty of Information Security. Study period: 2025–2028. GPA: 8.75/10; scholarship recipient." data-detail-copy-ru="БГУИР, факультет информационной безопасности. Период обучения: 2025–2028. Средний балл: 8.75 из 10; получаю стипендию." data-detail-hint-en="BSUIR, Faculty of Information Security. Study period: 2025–2028. GPA: 8.75/10; scholarship recipient" data-detail-hint-ru="БГУИР, факультет информационной безопасности. Период обучения: 2025–2028. Средний балл: 8.75 из 10; " data-detail-tags-en="BSUIR|2025—2028|GPA 8.75 / 10" data-detail-tags-ru="BSUIR|2025—2028|GPA 8.75 / 10" data-detail-title-en="Academic profile" data-detail-title-ru="Академический профиль" data-module-choice="academic" type="button">
 <span class="story-choice-index">01</span>
@@ -343,11 +315,11 @@
 </div>
 </section>
 <section class="section section-resume" data-scene="resume" id="resume" tabindex="-1">
-<div class="container resume-panel"><div class="resume-copy"><span class="section-kicker" data-i18n="resumeKicker">РЕЗЮМЕ В PDF</span><h2 data-i18n="resumeTitle">Подробности моего<br/><span class="text-accent">профессионального профиля.</span></h2><p data-i18n="resumeText">Подготовлены три версии резюме с разными акцентами — общий профиль информационной безопасности, сетевая безопасность и основы Pentest / Red Team.</p></div><div class="resume-links"><a download="" href="assets/documents/cv-general-security-source.pdf"><span><b>01</b><strong data-i18n="resumeGeneral">Общий профиль ИБ</strong></span><span>PDF ↗</span></a><a download="" href="assets/documents/cv-network-security-source.pdf"><span><b>02</b><strong data-i18n="resumeNetwork">Network Security</strong></span><span>PDF ↗</span></a><a download="" href="assets/documents/cv-pentest-red-team-source.pdf"><span><b>03</b><strong data-i18n="resumePentest">Pentest / Red Team</strong></span><span>PDF ↗</span></a></div></div>
+<div class="container resume-panel"><div class="resume-copy"><span class="section-kicker" data-i18n="resumeKicker">РЕЗЮМЕ</span><h2 data-i18n="resumeTitle">Резюме —<br/><span class="text-accent">по запросу.</span></h2><p data-i18n="resumeText">Публичные PDF-версии резюме пока не размещены. Не хочу оставлять на сайте файлы с незаполненными полями.</p></div><div class="resume-links"><p data-i18n="resumeAvailability">Публичные PDF-версии пока не размещены. Актуальное резюме можно запросить через контакты.</p><a class="resume-contact-link" href="#contact"><span><b>↗</b><strong data-i18n="resumeContactCta">Перейти к контактам</strong></span><span>CONTACT</span></a></div></div>
 </section>
 <section class="section section-contact" data-scene="contact" id="contact" tabindex="-1">
 <div class="container">
-<div class="section-heading"><span class="section-index">09 / <span data-i18n="contactIndex">КОНТАКТЫ</span></span><span class="section-kicker" data-i18n="contactKicker">НА СВЯЗИ</span></div>
+<div class="section-heading"><span class="section-index">08 / <span data-i18n="contactIndex">КОНТАКТЫ</span></span><span class="section-kicker" data-i18n="contactKicker">НА СВЯЗИ</span></div>
 <div class="contact-layout">
 <div class="contact-copy">
 <h2 data-i18n="contactTitle">Давайте обсудим <span class="text-accent">возможности.</span></h2>
@@ -383,7 +355,7 @@
 </div>
 <div class="story-module contact-workbench" data-contact-workbench="">
 <aside aria-label="Контактные каналы" data-i18n-aria="contactChannelsLabel" class="story-terminal-panel">
-<div class="story-terminal-top"><span aria-hidden="true" class="story-terminal-dots"><i></i><i></i><i></i></span><span>HLDLNQ-SEC / CONTACTS</span><span class="story-terminal-state"><i></i> ONLINE</span></div>
+<div class="story-terminal-top"><span aria-hidden="true" class="story-terminal-dots"><i></i><i></i><i></i></span><span>HLDLNQ-SEC / CONTACTS</span><span class="story-terminal-state"><i></i> LOCAL VIEW</span></div>
 <div class="story-terminal-prompt"><span>guest@hldlnq-sec</span>:<b>~/contact</b>$ <span class="story-terminal-command">connect --list</span></div>
 <div aria-label="Выберите способ связи" class="story-command-list contact-command-list"></div>
 <div class="story-terminal-foot"><span data-contact-terminal-status="">CHANNELS AVAILABLE</span><span>SELECT / OPEN</span></div>
@@ -404,7 +376,7 @@
 </div>
 </section>
 </main>
-<footer class="site-footer"><div class="container footer-main"><a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span><span><span data-profile-name="">HLDLNQ-SEC</span><small>.SEC</small></span></a><p data-i18n="footerTagline">Постоянное обучение. Осознанная практика. Ответственный подход к безопасности.</p><a class="back-top" data-i18n="backTop" href="#top">НАВЕРХ ↑</a></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> <span data-profile-name="">HLDLNQ-SEC</span>. <span data-i18n="footerRights">Все права защищены.</span></span><span class="footer-built">BUILT WITH <span>///</span> CURIOSITY</span><span data-i18n="footerLocation">CYBERSECURITY PORTFOLIO</span></div></footer>
+<footer class="site-footer"><div class="container footer-main"><a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span><span><span data-profile-name="">HLDLNQ-SEC</span><small>.SEC</small></span></a><p data-i18n="footerTagline">Постоянное обучение. Осознанная практика. Ответственный подход к безопасности.</p><a class="back-top" data-i18n="backTop" href="#top">НАВЕРХ ↑</a></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> <span data-profile-name="">HLDLNQ-SEC</span>. <span data-i18n="footerRights">Все права защищены.</span></span><span class="footer-built">STATIC SITE · GITHUB PAGES</span><span data-i18n="footerLocation">CYBERSECURITY PORTFOLIO</span></div></footer>
 <noscript><div class="noscript-message">Для переключения языка и работы интерактивного терминала требуется включить JavaScript. Основная информация о профиле остаётся доступна.</div></noscript>
 </body>
 </html>

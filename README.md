@@ -1,48 +1,71 @@
-# HLDLNQ-SEC — Cinematic Cybersecurity Portfolio
+# HLDLNQ-SEC — Cybersecurity Portfolio
 
-A static, bilingual (RU/EN) cybersecurity portfolio for GitHub Pages.
+A static bilingual (Russian/English) portfolio for GitHub Pages. The site is built with HTML, CSS, and vanilla JavaScript; no bundler or application server is required.
 
-## Visual concept
+## Visual direction
 
-Dark Cybersecurity Editorial + Ambient Network. The site uses a scroll-driven visual storyboard: the atmosphere crossfades between chapter backgrounds while the content is revealed in coordinated groups. Interactive sections use a shared two-pane pattern — a compact terminal navigator on one side and a focused information window on the other.
+The visual system takes its cues from the supplied RyHar reference screenshots without copying its content or web-development portfolio theme:
 
-## Features
+- warm off-white surfaces and restrained graphite typography;
+- a muted teal accent instead of neon gradients;
+- condensed display headings, compact monospace labels, and clear text hierarchy;
+- thin one-pixel dividers and asymmetrical domain/project layouts;
+- a domain-based skills matrix and large project case rows with schematic previews;
+- responsive layouts for desktop, tablet, and mobile;
+- optional dark theme, bilingual content, and reduced-motion support.
 
-- Optional intro sequence with skip control
-- Lenis smooth scrolling with native-scroll fallback
-- GSAP + ScrollTrigger chapter transitions
-- Side-by-side terminal/detail modules for profile, skills, projects, education, and contact channels
-- Project showcase: a sticky terminal index, one selected project window, previous/next controls, swipe navigation, and active-project highlighting tied to page scroll
-- Project selection from the terminal opens the corresponding project in the adjacent detail window
-- Skills and education use the same command-index / detail-window pattern; the selected topic fills the companion panel
-- Contact workbench presents validated GitHub, Telegram, Instagram, and email channels as selectable terminal entries with direct links
-- Network-topology SVG uses explicit no-fill strokes to avoid black filled-path artifacts
-- Ambient network canvas and layered cinematic background
-- Compact interactive portfolio terminal with a fixed local command allow-list
-- RU/EN language switch
-- Five project descriptions, education, certificates, three PDF resumes, and contact links
-- Reduced-motion support and viewport-aware layout: large desktop workbenches expand beyond the reading-width container; on phones, terminal entries become horizontally scrollable touch tabs above a vertically stacked detail window
-- No React build step required; the page remains a static GitHub Pages site
+## Sections
 
-## Animation dependencies
+- Profile and academic background
+- Skills grouped by domain: networking, security, systems/lab, information theory, and development/tools
+- Four selected GitHub projects
+- Interactive portfolio terminal (local allow-list; it does not execute shell commands)
+- Education and certificates
+- Contact channels
 
-GSAP 3.15.0, ScrollTrigger 3.15.0, and Lenis 1.3.17 are loaded from jsDelivr in `index.html`. React Bits is a React/Next.js component library, so this static build does not import React or add a React build pipeline; its visual patterns can be adapted selectively if a specific component is needed.
+## Selected repositories
 
-## Not included
+The project list is deliberately curated to the four links supplied by the owner. It does not enumerate every repository on the profile and does not include the portfolio repository itself:
 
-The former fictional Cyber Range / network simulation has been removed intentionally. The small network topology is an explanatory graphic inside the networking project, not a simulated network. A real laboratory section should be added only after the actual lab project, its topology, components, screenshots, and technical description are ready.
+1. `CTF-Hub`
+2. `Information-source-entropy-calculation`
+3. `Hamming-Code-Error-Correction-Verification`
+4. `Applicant-Tracking-System`
 
-## Publish on GitHub Pages
+Each card links to the repository and its README. At runtime, the page requests repository metadata from the public GitHub REST API to display the language, topics, description, last-updated date, default branch, and an optional demo link. If the API is unavailable or rate-limited, the four curated cards still render with source links and without fabricated metadata.
 
-1. Replace the repository files with this project while preserving the folder structure.
-2. In GitHub, open **Settings → Pages**.
-3. Select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-4. Wait for the deployment and test the site on desktop and mobile.
+The visual panels for these projects are explanatory diagrams created for the portfolio. They are not screenshots of the applications and are labelled as schematic/visual summaries.
 
-## Personal details
+## Run locally
 
-Review the `PROFILE` object at the top of `js/script.js` before publishing. It contains the name, study information, and public contact links. Verify every PDF and external link.
+Use a local HTTP server so the browser can request GitHub metadata:
 
-## Local preview
+```bash
+python -m http.server 8000
+```
 
-Open `index.html` directly for a basic preview, or run a local static server from this folder (for example `python -m http.server 8000`) and visit `http://localhost:8000`.
+Open <http://localhost:8000>.
+
+Opening `index.html` directly with `file://` may prevent external API requests. The static project list still exists in `js/github-projects.js` and does not depend on the API.
+
+## Dependencies
+
+The page loads these libraries from jsDelivr:
+
+- GSAP and ScrollTrigger for scroll-linked transitions
+- Lenis for smooth scrolling
+
+If those CDN resources are unavailable, the page retains its standard document flow and core content. No React build system is used; React Bits is not imported into this vanilla-JS site.
+
+## Before publishing
+
+1. Review the `PROFILE` object near the top of `js/script.js`.
+2. Verify public email and social links; remove any channel you do not want to publish.
+3. Confirm the study details, language levels, and certificate dates.
+4. Check the four project descriptions against their current README files and update the curated copy if implementation details have changed.
+5. Preview the site at desktop, tablet, and phone widths.
+6. Do not add a resume PDF until all placeholder fields have been replaced and the final exported document has been checked.
+
+## GitHub Pages
+
+Upload the contents of this folder to the root of the portfolio repository. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. Test the resulting HTTPS URL after deployment.

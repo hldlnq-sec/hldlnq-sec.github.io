@@ -1,7 +1,3 @@
-/* HLDLNQ-SEC interactive storyboard
- * Lenis handles smooth navigation, GSAP/ScrollTrigger drive the cinematic backdrop,
- * and each terminal/detail module remains interactive without either dependency.
- */
 (() => {
   'use strict';
 
@@ -10,8 +6,6 @@
   const headerOffset = () => (header?.getBoundingClientRect().height || 0) + 18;
   const gsapReady = !!(window.gsap && window.ScrollTrigger);
   let lenis = null;
-
-  // Lenis is optional: native scrolling remains the fallback.
   if (window.Lenis && !reduceMotion) {
     try {
       lenis = new window.Lenis({
@@ -38,8 +32,6 @@
       lenis = null;
     }
   }
-
-  // One navigation controller for header, footer, and in-page links.
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
@@ -70,8 +62,6 @@
 
   const locale = () => document.documentElement.lang === 'en' ? 'en' : 'ru';
   const localeValue = (node, stem) => node?.dataset?.[`${stem}${locale() === 'en' ? 'En' : 'Ru'}`] || '';
-
-  // Shared terminal -> detail-window behavior for profile, skills, and education.
   function initStoryModules() {
     document.querySelectorAll('[data-story-module]:not([data-story-module="projects"])').forEach((module) => {
       const choices = [...module.querySelectorAll('[data-module-choice]')];
@@ -119,131 +109,38 @@
       render(active, false);
     });
   }
-
-  // Project workbench: the project list drives the right-side project window.
   function initProjectShowcase() {
     const showcase = document.querySelector('[data-project-showcase]');
-    if (!showcase) return;
-    const cards = [...showcase.querySelectorAll('.project-card')];
-    const list = showcase.querySelector('.project-command-list');
-    const stepsRoot = showcase.querySelector('#project-scroll-steps');
-    const currentIndex = showcase.querySelector('[data-project-current-index]');
-    const status = showcase.querySelector('[data-project-window-status]');
-    const terminalStatus = showcase.querySelector('[data-project-terminal-status]');
-    const previous = showcase.querySelector('[data-project-prev]');
-    const next = showcase.querySelector('[data-project-next]');
-    if (!cards.length || !list || !stepsRoot) return;
+    const root = document.querySelector('.project-cases');
+    if (!showcase || !root) return;
+    const filters = [...showcase.querySelectorAll('[data-project-filter]')];
+    let activeFilter = showcase.dataset.activeFilter || 'all';
 
-    const getText = (card, selector) => card.querySelector(selector)?.textContent?.trim() || '';
-    const commands = cards.map((card, index) => {
-      const title = getText(card, '.project-info h3');
-      const summary = getText(card, '.project-info > p');
-      const command = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `project-${index + 1}`;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'story-choice project-choice';
-      button.dataset.projectSelect = String(index);
-      button.setAttribute('aria-pressed', 'false');
-      button.innerHTML = `<span class="story-choice-index">${String(index + 1).padStart(2, '0')}</span><span class="story-choice-main"><b></b><small></small></span><span class="story-choice-arrow" aria-hidden="true">↗</span>`;
-      button.querySelector('b').textContent = command;
-      button.querySelector('small').textContent = summary.length > 95 ? `${summary.slice(0, 92).trim()}…` : summary;
-      button.setAttribute('aria-label', `Открыть проект ${index + 1}: ${title}`);
-      button.addEventListener('click', () => navigateToProject(index));
-      list.append(button);
-      const step = document.createElement('div');
-      step.className = 'project-scroll-step';
-      step.dataset.projectStep = String(index);
-      step.innerHTML = `<span>${String(index + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}</span>`;
-      stepsRoot.append(step);
-      card.dataset.projectIndex = String(index);
-      card.hidden = true;
-      return { button, step, title };
-    });
-
-    let activeIndex = 0;
-    let pointerStartX = null;
-
-    const render = (index) => {
-      const safeIndex = Math.max(0, Math.min(cards.length - 1, Number(index) || 0));
-      activeIndex = safeIndex;
-      cards.forEach((card, i) => {
-        const active = i === safeIndex;
-        card.hidden = !active;
-        card.classList.toggle('project-card-active', active);
-        if (active) {
-          card.classList.remove('project-card-enter');
+    const applyFilter = (filter = activeFilter) => {
+      activeFilter = filter;
+      showcase.dataset.activeFilter = filter;
+      const cards = [...root.querySelectorAll('.case-project')];
+      cards.forEach((card, index) => {
+        const visible = filter === 'all' || card.dataset.projectCategory === filter;
+        card.hidden = !visible;
+        card.classList.toggle('case-project-visible', visible);
+        if (visible && !reduceMotion) {
+          card.classList.remove('case-project-enter');
           void card.offsetWidth;
-          if (!reduceMotion) card.classList.add('project-card-enter');
+          card.classList.add('case-project-enter');
         }
       });
-      commands.forEach(({ button }, i) => {
-        const active = i === safeIndex;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
+      filters.forEach((button) => {
+        const selected = button.dataset.projectFilter === filter;
+        button.classList.toggle('is-active', selected);
+        button.setAttribute('aria-pressed', String(selected));
       });
-      if (currentIndex) currentIndex.textContent = `${String(safeIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
-      if (status) status.textContent = `${commands[safeIndex].title.toUpperCase()} / OPEN`;
-      if (terminalStatus) terminalStatus.textContent = `${String(safeIndex + 1).padStart(2, '0')} OF ${cards.length} PROJECTS SELECTED`;
-      if (previous) previous.disabled = safeIndex === 0;
-      if (next) next.disabled = safeIndex === cards.length - 1;
     };
 
-    function scrollToStep(index) {
-      const marker = commands[index]?.step;
-      if (!marker) return;
-      if (lenis) lenis.scrollTo(marker, { offset: -Math.round(window.innerHeight * 0.16), duration: 0.9, lock: false });
-      else marker.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-    }
-    function navigateToProject(index) {
-      const safeIndex = Math.max(0, Math.min(cards.length - 1, Number(index) || 0));
-      render(safeIndex);
-      scrollToStep(safeIndex);
-    }
-
-    previous?.addEventListener('click', () => navigateToProject(activeIndex - 1));
-    next?.addEventListener('click', () => navigateToProject(activeIndex + 1));
-
-    const screen = showcase.querySelector('#project-preview-screen');
-    screen?.addEventListener('pointerdown', (event) => { pointerStartX = event.clientX; });
-    screen?.addEventListener('pointerup', (event) => {
-      if (pointerStartX === null) return;
-      const delta = event.clientX - pointerStartX;
-      pointerStartX = null;
-      if (Math.abs(delta) > 65) navigateToProject(activeIndex + (delta < 0 ? 1 : -1));
-    });
-    screen?.addEventListener('pointercancel', () => { pointerStartX = null; });
-
-    const mobileLayout = () => window.matchMedia('(max-width: 760px)').matches;
-    if (!mobileLayout() && 'IntersectionObserver' in window && !reduceMotion) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const index = Number(entry.target.dataset.projectStep);
-          if (Number.isInteger(index)) render(index);
-        });
-      }, { rootMargin: '-44% 0px -44% 0px', threshold: 0.02 });
-      commands.forEach(({ step }) => observer.observe(step));
-    } else if (!mobileLayout()) {
-      const updateByScroll = () => {
-        if (mobileLayout()) return;
-        const center = window.innerHeight * 0.52;
-        let closest = 0;
-        let distance = Infinity;
-        commands.forEach(({ step }, index) => {
-          const rect = step.getBoundingClientRect();
-          const nextDistance = Math.abs((rect.top + rect.height / 2) - center);
-          if (nextDistance < distance) { closest = index; distance = nextDistance; }
-        });
-        render(closest);
-      };
-      window.addEventListener('scroll', updateByScroll, { passive: true });
-    }
-    render(0);
+    filters.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.projectFilter)));
+    window.addEventListener('portfolio:projects-rendered', () => applyFilter(activeFilter));
+    applyFilter(activeFilter);
   }
-
-
-  // Contact workbench: the left terminal selects a real public channel;
-  // the right panel exposes the validated link configured in PROFILE.
   function initContactWorkbench() {
     const module = document.querySelector('[data-contact-workbench]');
     if (!module) return;
@@ -356,21 +253,16 @@
   }
 
   initStoryModules();
-  initProjectShowcase();
+  const startProjectShowcase = () => {
+    initProjectShowcase();
+    window.ScrollTrigger?.refresh?.();
+  };
+  startProjectShowcase();
+  window.addEventListener('portfolio:projects-rendered', () => window.ScrollTrigger?.refresh?.());
   initContactWorkbench();
-
-  // Refresh the active side windows after the RU/EN switch changes the document language.
   const localeObserver = new MutationObserver(() => {
     document.querySelectorAll('[data-story-module]:not([data-story-module="projects"])').forEach((module) => module.__renderStory?.());
     document.querySelector('[data-contact-workbench]')?.__renderContact?.();
-    // Refresh project command summaries from already-translated project descriptions.
-    document.querySelectorAll('.project-command-list .project-choice').forEach((button) => {
-      const index = Number(button.dataset.projectSelect);
-      const card = document.querySelector(`.project-card[data-project-index="${index}"]`);
-      const summary = card?.querySelector('.project-info > p')?.textContent?.trim() || '';
-      const small = button.querySelector('small');
-      if (small) small.textContent = summary.length > 95 ? `${summary.slice(0, 92).trim()}…` : summary;
-    });
   });
   localeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
@@ -386,8 +278,6 @@
     gsap.set('[data-scene] > .container, .story-module', { clearProps: 'all' });
     return;
   }
-
-  // Chapter ambience crossfades as the visitor moves through the portfolio.
   const backdrop = document.querySelector('.cinematic-backdrop');
   if (backdrop) {
     const wash = backdrop.querySelector('.cinematic-wash');
@@ -417,8 +307,6 @@
       scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1 }
     });
   }
-
-  // Keep each section's primary content grouped; side terminal windows reveal as one unit.
   gsap.utils.toArray('[data-scene]').forEach((section) => {
     const group = section.querySelectorAll('.section-heading, .about-layout, .university-layout, .expertise-grid, .terminal-layout, .experience-layout, .resume-panel, .contact-layout');
     if (!group.length) return;
